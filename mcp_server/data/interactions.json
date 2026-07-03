@@ -1,0 +1,306 @@
+[
+  {
+    "_meta": {
+      "version": "1.0",
+      "source": "Synthetic — medically plausible pairs created for MedGuard demo.",
+      "license": "MIT",
+      "disclaimer": "NOT real clinical data. For demonstration only. Do not use for actual patient care.",
+      "swap_note": "Replace this file path in LocalJsonSource.__init__ with a live API URL when upgrading to RxNav or openFDA. See data_loader.py for the swap point."
+    }
+  },
+
+  {
+    "drug_a": "warfarin",
+    "drug_b": "aspirin",
+    "severity": "severe",
+    "explanation": "Warfarin and aspirin together dramatically raise the risk of serious bleeding. Aspirin inhibits platelet aggregation and can irritate the stomach lining, compounding warfarin's anticoagulant effect. Intracranial and gastrointestinal haemorrhages have been reported. Avoid unless closely supervised by a physician with regular INR monitoring."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "ibuprofen",
+    "severity": "severe",
+    "explanation": "Ibuprofen (an NSAID) inhibits platelet function and can cause gastric erosion, greatly increasing bleeding risk in patients on warfarin. It may also displace warfarin from plasma proteins, raising free drug levels. Avoid combination; use paracetamol/acetaminophen for pain relief instead."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "amiodarone",
+    "severity": "severe",
+    "explanation": "Amiodarone is a potent inhibitor of CYP2C9 and CYP3A4, the enzymes that metabolise warfarin. Co-administration can double or triple the INR, causing life-threatening haemorrhage. The effect is slow-onset (weeks) and persists long after amiodarone is stopped due to its very long half-life. Requires aggressive dose reduction and very frequent INR checks."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "fluconazole",
+    "severity": "severe",
+    "explanation": "Fluconazole is a strong CYP2C9 inhibitor that blocks warfarin's metabolism, causing a sharp rise in INR within 1–2 days. Even a short antifungal course can provoke dangerous bleeding. Monitor INR closely; consider temporarily reducing warfarin dose."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "ciprofloxacin",
+    "severity": "severe",
+    "explanation": "Ciprofloxacin inhibits CYP1A2, reduces gut flora that produce vitamin K, and may increase warfarin effect substantially. INR can rise within 2–3 days of starting the antibiotic. Frequent monitoring and possible dose reduction are required."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "clarithromycin",
+    "severity": "severe",
+    "explanation": "Clarithromycin inhibits CYP3A4 and reduces intestinal P-glycoprotein, increasing warfarin exposure. Significant INR elevation and bleeding events have been reported. INR should be checked within 3–4 days of starting clarithromycin in anticoagulated patients."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "acetaminophen",
+    "severity": "moderate",
+    "explanation": "At analgesic doses (>2 g/day for several days), acetaminophen can modestly enhance warfarin's anticoagulant effect through unclear mechanisms, possibly inhibiting vitamin K-dependent clotting factor synthesis. Occasional low doses are generally safe; however, regular high-dose use warrants INR monitoring."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "atorvastatin",
+    "severity": "moderate",
+    "explanation": "Atorvastatin can modestly inhibit CYP2C9, leading to a small but measurable increase in warfarin levels. INR may rise by 10–20%. Clinically significant bleeding is rare but possible. Monitor INR when starting, stopping, or changing atorvastatin dose."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "omeprazole",
+    "severity": "moderate",
+    "explanation": "Omeprazole inhibits CYP2C19, which contributes to the metabolism of the S-isomer of warfarin. This can produce a modest INR increase. The effect is generally mild but may be significant in poor CYP2C19 metabolisers. Periodic INR checks are advisable."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "carbamazepine",
+    "severity": "moderate",
+    "explanation": "Carbamazepine is a potent inducer of CYP2C9 and CYP3A4. It accelerates warfarin metabolism, reducing its anticoagulant effect and potentially causing sub-therapeutic INR. Warfarin dose often needs to be increased; close INR monitoring is essential."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "phenytoin",
+    "severity": "moderate",
+    "explanation": "Phenytoin and warfarin have a complex bidirectional interaction. Initially phenytoin displaces warfarin from proteins (increases effect), then it induces CYP2C9 (decreases effect). Net result is unpredictable; frequent INR monitoring and careful dose titration are necessary."
+  },
+  {
+    "drug_a": "simvastatin",
+    "drug_b": "amlodipine",
+    "severity": "severe",
+    "explanation": "Amlodipine is a moderate CYP3A4 inhibitor that can increase simvastatin plasma concentrations several-fold, markedly raising the risk of myopathy and rhabdomyolysis (muscle breakdown with kidney damage). Simvastatin dose should not exceed 20 mg/day when combined with amlodipine."
+  },
+  {
+    "drug_a": "simvastatin",
+    "drug_b": "clarithromycin",
+    "severity": "severe",
+    "explanation": "Clarithromycin is a strong CYP3A4 inhibitor. It can raise simvastatin AUC more than 10-fold, creating a very high risk of myopathy and rhabdomyolysis. Simvastatin should be temporarily suspended during clarithromycin therapy."
+  },
+  {
+    "drug_a": "simvastatin",
+    "drug_b": "amiodarone",
+    "severity": "severe",
+    "explanation": "Amiodarone inhibits CYP3A4 and increases simvastatin exposure, raising the risk of myopathy. Regulatory agencies cap simvastatin at 20 mg/day in patients taking amiodarone. Consider switching to a statin less reliant on CYP3A4 (e.g. rosuvastatin)."
+  },
+  {
+    "drug_a": "atorvastatin",
+    "drug_b": "clarithromycin",
+    "severity": "moderate",
+    "explanation": "Clarithromycin inhibits CYP3A4 and can raise atorvastatin levels approximately 2–3 fold, increasing myopathy risk. Atorvastatin dose should be limited or suspended during short clarithromycin courses. Switch to pravastatin or rosuvastatin if long-term co-use is needed."
+  },
+  {
+    "drug_a": "atorvastatin",
+    "drug_b": "fluconazole",
+    "severity": "moderate",
+    "explanation": "Fluconazole moderately inhibits CYP3A4, raising atorvastatin exposure and myopathy risk. For short antifungal courses, temporarily suspend atorvastatin or use the lowest effective dose with monitoring for muscle symptoms."
+  },
+  {
+    "drug_a": "amlodipine",
+    "drug_b": "atorvastatin",
+    "severity": "moderate",
+    "explanation": "Amlodipine moderately inhibits CYP3A4 and increases atorvastatin plasma concentrations (approximately 1.2-fold). Myopathy risk is present but lower than with simvastatin. Current guidelines recommend a maximum atorvastatin dose of 40 mg/day when co-prescribed with amlodipine."
+  },
+  {
+    "drug_a": "digoxin",
+    "drug_b": "amiodarone",
+    "severity": "severe",
+    "explanation": "Amiodarone inhibits P-glycoprotein and reduces renal clearance of digoxin, doubling or tripling digoxin levels. Toxicity (nausea, vision changes, dangerous arrhythmias) can develop rapidly. Digoxin dose should be halved when amiodarone is started; plasma digoxin levels must be monitored closely."
+  },
+  {
+    "drug_a": "digoxin",
+    "drug_b": "clarithromycin",
+    "severity": "severe",
+    "explanation": "Clarithromycin inhibits P-glycoprotein and substantially reduces digoxin renal and non-renal elimination, leading to toxicity. Life-threatening arrhythmias have been reported. Avoid the combination; if unavoidable, reduce digoxin dose and monitor levels and ECG frequently."
+  },
+  {
+    "drug_a": "digoxin",
+    "drug_b": "furosemide",
+    "severity": "moderate",
+    "explanation": "Furosemide can cause hypokalaemia (low potassium), which sensitises cardiac cells to digoxin toxicity even at normal digoxin blood levels. Monitor electrolytes regularly and supplement potassium as needed in patients receiving both drugs."
+  },
+  {
+    "drug_a": "lisinopril",
+    "drug_b": "spironolactone",
+    "severity": "severe",
+    "explanation": "Both ACE inhibitors (like lisinopril) and spironolactone raise serum potassium. In combination, dangerous hyperkalaemia (high potassium) can develop rapidly, causing life-threatening cardiac arrhythmias, especially in patients with renal impairment or diabetes. Renal function and potassium must be monitored very closely."
+  },
+  {
+    "drug_a": "lisinopril",
+    "drug_b": "ibuprofen",
+    "severity": "moderate",
+    "explanation": "NSAIDs like ibuprofen reduce the renal synthesis of prostaglandins, blunting the blood-pressure-lowering effect of ACE inhibitors and increasing the risk of acute kidney injury. Short-term ibuprofen use should be minimised; paracetamol is preferred in patients on ACE inhibitors."
+  },
+  {
+    "drug_a": "lisinopril",
+    "drug_b": "losartan",
+    "severity": "moderate",
+    "explanation": "Dual blockade of the renin-angiotensin-aldosterone system (RAAS) with both an ACE inhibitor and an ARB increases the risk of hypotension, hyperkalaemia, and acute kidney injury without additional cardiovascular benefit over single-agent therapy. Generally discouraged."
+  },
+  {
+    "drug_a": "metoprolol",
+    "drug_b": "verapamil",
+    "severity": "severe",
+    "explanation": "Both metoprolol (beta-blocker) and verapamil (non-dihydropyridine calcium-channel blocker) slow the heart rate and AV conduction. Combining them can cause severe bradycardia, AV block, and acute heart failure. IV verapamil must never be given to patients receiving beta-blockers."
+  },
+  {
+    "drug_a": "carvedilol",
+    "drug_b": "amiodarone",
+    "severity": "severe",
+    "explanation": "Amiodarone is a potent inhibitor of CYP2D6, the enzyme responsible for carvedilol metabolism. Co-administration can markedly increase carvedilol levels, increasing the risk of severe bradycardia and AV block. Use with extreme caution and monitor heart rate and rhythm closely."
+  },
+  {
+    "drug_a": "metoprolol",
+    "drug_b": "amiodarone",
+    "severity": "moderate",
+    "explanation": "Amiodarone inhibits CYP2D6, increasing metoprolol plasma levels and intensifying its negative chronotropic and dromotropic effects. Additive slowing of heart rate and AV conduction may occur. Monitor pulse and blood pressure; reduce metoprolol dose if bradycardia develops."
+  },
+  {
+    "drug_a": "sertraline",
+    "drug_b": "tramadol",
+    "severity": "severe",
+    "explanation": "Both sertraline (SSRI) and tramadol (opioid with serotonergic properties) increase serotonin activity. In combination, serotonin syndrome can develop — a potentially fatal condition characterised by agitation, hyperthermia, tremor, and muscle rigidity. Tramadol should generally be avoided in patients on SSRIs."
+  },
+  {
+    "drug_a": "fluoxetine",
+    "drug_b": "tramadol",
+    "severity": "severe",
+    "explanation": "Fluoxetine inhibits CYP2D6 (reducing conversion of tramadol to its analgesic active form) and also increases serotonin activity, leading to a dual risk: reduced pain relief and serotonin syndrome. Avoid this combination."
+  },
+  {
+    "drug_a": "sertraline",
+    "drug_b": "fluoxetine",
+    "severity": "moderate",
+    "explanation": "Combining two SSRIs is generally avoided and may increase the risk of serotonin syndrome and adverse effects (nausea, agitation, insomnia). There is rarely a clinical reason to use two SSRIs concurrently; if intentional, use the lowest effective doses with close monitoring."
+  },
+  {
+    "drug_a": "lithium",
+    "drug_b": "ibuprofen",
+    "severity": "severe",
+    "explanation": "NSAIDs like ibuprofen reduce renal prostaglandin synthesis and decrease lithium excretion, causing a clinically significant rise in lithium blood levels. Lithium toxicity (tremor, confusion, cardiac arrhythmias, seizures) can develop within days of starting NSAID therapy. Avoid NSAIDs in patients on lithium; use paracetamol instead."
+  },
+  {
+    "drug_a": "lithium",
+    "drug_b": "lisinopril",
+    "severity": "severe",
+    "explanation": "ACE inhibitors reduce renal blood flow and decrease lithium clearance, sometimes doubling serum lithium levels and precipitating toxicity. If the combination is necessary, lithium levels must be monitored frequently and the dose adjusted accordingly."
+  },
+  {
+    "drug_a": "methotrexate",
+    "drug_b": "ibuprofen",
+    "severity": "severe",
+    "explanation": "NSAIDs compete with methotrexate for renal tubular secretion, reducing its elimination and causing toxic accumulation. Bone marrow suppression, mucositis, and nephrotoxicity can result. NSAIDs should be avoided in patients on regular methotrexate therapy."
+  },
+  {
+    "drug_a": "sildenafil",
+    "drug_b": "nitroglycerin",
+    "severity": "severe",
+    "explanation": "Both sildenafil (PDE5 inhibitor) and nitrates cause vasodilation by increasing nitric oxide activity. In combination, they produce profound, potentially fatal hypotension. Sildenafil is absolutely contraindicated in patients taking any form of nitrate (oral, sublingual, or topical)."
+  },
+  {
+    "drug_a": "clopidogrel",
+    "drug_b": "omeprazole",
+    "severity": "moderate",
+    "explanation": "Omeprazole inhibits CYP2C19, the enzyme that converts clopidogrel to its active antiplatelet form. This can reduce clopidogrel's effectiveness by up to 45%, potentially increasing cardiovascular event risk. Pantoprazole is a preferred alternative proton-pump inhibitor with less CYP2C19 inhibition."
+  },
+  {
+    "drug_a": "clopidogrel",
+    "drug_b": "aspirin",
+    "severity": "moderate",
+    "explanation": "Dual antiplatelet therapy with clopidogrel and aspirin is a recognised medical regimen after acute coronary syndrome or stent placement, but it significantly increases the risk of bleeding compared with either agent alone. This combination should be used only under close medical supervision for a clearly defined duration."
+  },
+  {
+    "drug_a": "aspirin",
+    "drug_b": "ibuprofen",
+    "severity": "moderate",
+    "explanation": "Regular ibuprofen use can competitively block aspirin's irreversible binding to COX-1 in platelets, blunting its antiplatelet effect. Patients relying on low-dose aspirin for cardiovascular protection should take aspirin at least 30 minutes before ibuprofen, or use an alternative NSAID."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "ibuprofen",
+    "severity": "moderate",
+    "explanation": "NSAIDs like ibuprofen can impair renal function and reduce creatinine clearance, decreasing metformin excretion. In susceptible patients (older adults, pre-existing renal impairment) this raises the risk of metformin-associated lactic acidosis. Minimise NSAID use; monitor renal function."
+  },
+  {
+    "drug_a": "furosemide",
+    "drug_b": "ibuprofen",
+    "severity": "moderate",
+    "explanation": "NSAIDs blunt the diuretic and natriuretic effects of loop diuretics like furosemide by inhibiting prostaglandin-mediated renal vasodilation. Blood pressure control may deteriorate and fluid retention may worsen. Avoid regular NSAID use in patients dependent on diuretics."
+  },
+  {
+    "drug_a": "spironolactone",
+    "drug_b": "ibuprofen",
+    "severity": "moderate",
+    "explanation": "NSAIDs can reduce spironolactone's diuretic efficacy and, by reducing renal potassium excretion, increase the risk of hyperkalaemia in combination with this potassium-sparing diuretic. Monitor electrolytes and renal function if co-use is unavoidable."
+  },
+  {
+    "drug_a": "carbamazepine",
+    "drug_b": "valproate",
+    "severity": "moderate",
+    "explanation": "Carbamazepine induces hepatic enzymes that increase valproate metabolism, reducing valproate levels and potentially compromising seizure control. Conversely, valproate inhibits carbamazepine epoxide hydrolase, causing accumulation of a toxic carbamazepine metabolite. Both levels should be monitored when these anticonvulsants are combined."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "amlodipine",
+    "severity": "none",
+    "explanation": "No clinically significant pharmacokinetic or pharmacodynamic interaction has been identified between metformin and amlodipine. Co-administration is generally considered safe at standard doses; routine monitoring of blood glucose and blood pressure is sufficient."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "atorvastatin",
+    "severity": "none",
+    "explanation": "Metformin and atorvastatin do not share metabolic pathways and have no known clinically significant pharmacokinetic interaction. Their combined use is common in patients with type 2 diabetes and dyslipidaemia and is generally well tolerated."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "aspirin",
+    "severity": "none",
+    "explanation": "Low-dose aspirin and metformin are frequently co-prescribed in diabetic patients with cardiovascular risk. No clinically significant interaction has been identified. Some early data suggested aspirin might slightly enhance metformin's glucose-lowering effect, but this is not considered clinically meaningful."
+  },
+  {
+    "drug_a": "amlodipine",
+    "drug_b": "aspirin",
+    "severity": "none",
+    "explanation": "Amlodipine and aspirin operate through entirely different mechanisms and have no known clinically significant pharmacokinetic or pharmacodynamic interaction. Their combined use in cardiovascular-risk patients is routine and generally safe."
+  },
+  {
+    "drug_a": "atorvastatin",
+    "drug_b": "aspirin",
+    "severity": "none",
+    "explanation": "No clinically significant interaction exists between atorvastatin and aspirin. They are frequently combined for cardiovascular risk reduction in patients with dyslipidaemia and atherosclerotic disease, with a well-established safety profile."
+  },
+  {
+    "drug_a": "amlodipine",
+    "drug_b": "lisinopril",
+    "severity": "none",
+    "explanation": "Amlodipine (calcium-channel blocker) and lisinopril (ACE inhibitor) are frequently combined in hypertension management. Their mechanisms are complementary, and no significant adverse pharmacokinetic interaction is known. Blood pressure and renal function should be monitored as with any antihypertensive combination."
+  },
+  {
+    "drug_a": "atorvastatin",
+    "drug_b": "lisinopril",
+    "severity": "none",
+    "explanation": "No clinically significant pharmacokinetic interaction exists between atorvastatin and lisinopril. This combination is common in patients with cardiovascular disease and is generally well tolerated."
+  },
+  {
+    "drug_a": "omeprazole",
+    "drug_b": "aspirin",
+    "severity": "none",
+    "explanation": "Omeprazole is frequently co-prescribed with aspirin specifically to reduce the risk of gastrointestinal ulceration and bleeding associated with long-term aspirin use. No adverse pharmacokinetic interaction occurs between the two drugs."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "lisinopril",
+    "severity": "none",
+    "explanation": "No clinically significant pharmacokinetic interaction exists between metformin and lisinopril. Both are commonly used together in patients with type 2 diabetes and hypertension. Renal function should be monitored as standard care for both drugs individually."
+  }
+]

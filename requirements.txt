@@ -1,0 +1,26 @@
+# ─── Google ADK & LLM ───────────────────────────────────────────────────────
+google-adk>=0.3.0
+google-generativeai>=0.7.0
+
+# ─── Data validation ─────────────────────────────────────────────────────────
+pydantic>=2.7.0
+
+# ─── Async storage ───────────────────────────────────────────────────────────
+aiosqlite>=0.20.0
+
+# ─── MCP SDK (FastMCP server + ADK MCPToolset transport) ─────────────────────
+mcp>=1.0.0
+
+# ─── HTTP (MCP server optional HTTP mode + webhook notifier) ─────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+httpx>=0.27.0
+
+# ─── Utilities ───────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+rich>=13.7.0          # pretty CLI output
+cryptography>=42.0.0  # field-level Fernet encryption (AES-128-CBC + HMAC-SHA256)
+
+# ─── Testing ─────────────────────────────────────────────────────────────────
+pytest>=8.2.0
+pytest-asyncio>=0.23.0

@@ -1,0 +1,108 @@
+{
+  "_comment": [
+    "DEMO DATA — ENTIRELY FICTIONAL.",
+    "This file contains one synthetic patient record created for the MedGuard demo.",
+    "No real patient names, real prescriptions, or real medical histories are used.",
+    "All names, conditions, dosages, and contacts are invented for demonstration purposes only.",
+    "MedGuard is NOT a medical device and does NOT provide real medical advice."
+  ],
+  "patients": [
+    {
+      "patient_id": "pt-001",
+      "display_name": "Asha",
+      "age": 68,
+      "preferred_language": "en",
+      "timezone": "Asia/Kolkata",
+      "conditions": [
+        {
+          "name": "Hypertension (Fictional)",
+          "icd10_placeholder": "I10-DEMO",
+          "notes": "Fictional long-standing elevated blood pressure; well-controlled on demo medication."
+        },
+        {
+          "name": "Type 2 Diabetes Mellitus (Fictional)",
+          "icd10_placeholder": "E11-DEMO",
+          "notes": "Fictional diagnosis; demo HbA1c maintained in acceptable range on current regimen."
+        }
+      ],
+      "medications": [
+        {
+          "medication_id": "med-001",
+          "generic_name": "metformin",
+          "brand_name": "Glucorite (fictional brand)",
+          "dosage_mg": 500.0,
+          "route": "oral",
+          "indication": "Fictional type 2 diabetes management — improves insulin sensitivity",
+          "active": true,
+          "prescriber_note": "Fictional note: take with meals to minimise GI discomfort.",
+          "schedule": {
+            "times_of_day": ["08:00", "20:00"],
+            "frequency": "daily",
+            "days_of_week": null,
+            "with_food": true,
+            "reminder_minutes_before": 10
+          }
+        },
+        {
+          "medication_id": "med-002",
+          "generic_name": "amlodipine",
+          "brand_name": "Pressovex (fictional brand)",
+          "dosage_mg": 5.0,
+          "route": "oral",
+          "indication": "Fictional hypertension management — calcium channel blocker",
+          "active": true,
+          "prescriber_note": "Fictional note: may cause mild ankle swelling initially.",
+          "schedule": {
+            "times_of_day": ["08:00"],
+            "frequency": "daily",
+            "days_of_week": null,
+            "with_food": false,
+            "reminder_minutes_before": 15
+          }
+        },
+        {
+          "medication_id": "med-003",
+          "generic_name": "atorvastatin",
+          "brand_name": "Statoclear (fictional brand)",
+          "dosage_mg": 10.0,
+          "route": "oral",
+          "indication": "Fictional dyslipidaemia management — HMG-CoA reductase inhibitor",
+          "active": true,
+          "prescriber_note": "Fictional note: take in the evening; avoid grapefruit juice.",
+          "schedule": {
+            "times_of_day": ["21:00"],
+            "frequency": "daily",
+            "days_of_week": null,
+            "with_food": false,
+            "reminder_minutes_before": 15
+          }
+        },
+        {
+          "medication_id": "med-004",
+          "generic_name": "aspirin",
+          "brand_name": "Cardolet (fictional brand)",
+          "dosage_mg": 75.0,
+          "route": "oral",
+          "indication": "Fictional cardiovascular event prevention (low-dose antiplatelet)",
+          "active": true,
+          "prescriber_note": "Fictional note: take with breakfast to minimise gastric irritation.",
+          "schedule": {
+            "times_of_day": ["08:00"],
+            "frequency": "daily",
+            "days_of_week": null,
+            "with_food": true,
+            "reminder_minutes_before": 10
+          }
+        }
+      ],
+      "caregiver": {
+        "caregiver_id": "cg-001",
+        "display_name": "Priya",
+        "relationship": "daughter",
+        "contact_method": "console",
+        "contact_value": "",
+        "notes": "Fictional caregiver. Lives nearby and checks in every evening. Available via webhook in a real deployment."
+      }
+    }
+  ]
+}

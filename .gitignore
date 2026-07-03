@@ -1,0 +1,28 @@
+# .gitignore for MedGuard
+
+# Environment & secrets
+.env
+*.env.local
+
+# SQLite databases (runtime-generated)
+data/*.db
+data/audit.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

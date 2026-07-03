@@ -1,0 +1,73 @@
+[
+  {
+    "_comment": "Offline drug-interaction dataset — public-domain / MIT-licensed entries.",
+    "drug_a": "warfarin",
+    "drug_b": "aspirin",
+    "severity": "major",
+    "description": "Concurrent use of warfarin and aspirin significantly increases the risk of bleeding, including serious gastrointestinal and intracranial haemorrhage.",
+    "recommendation": "Avoid combination unless explicitly supervised by a physician. If co-prescribed, monitor INR closely and watch for signs of bleeding."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "amlodipine",
+    "severity": "none",
+    "description": "No clinically significant pharmacokinetic or pharmacodynamic interaction identified between metformin and amlodipine.",
+    "recommendation": "Co-administration is generally safe. Routine monitoring recommended."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "atorvastatin",
+    "severity": "none",
+    "description": "No clinically significant interaction between metformin and atorvastatin.",
+    "recommendation": "Co-administration is generally safe."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "aspirin",
+    "severity": "minor",
+    "description": "Aspirin may slightly enhance the hypoglycaemic effect of metformin in some patients.",
+    "recommendation": "Monitor blood glucose levels; adjust metformin dose if necessary."
+  },
+  {
+    "drug_a": "amlodipine",
+    "drug_b": "atorvastatin",
+    "severity": "moderate",
+    "description": "Amlodipine inhibits CYP3A4 and can increase plasma concentrations of atorvastatin, potentially raising the risk of myopathy.",
+    "recommendation": "Limit atorvastatin dose to 40 mg/day when co-administered with amlodipine. Monitor for muscle pain or weakness."
+  },
+  {
+    "drug_a": "amlodipine",
+    "drug_b": "aspirin",
+    "severity": "none",
+    "description": "No clinically significant interaction between amlodipine and aspirin.",
+    "recommendation": "Co-administration is generally safe at standard doses."
+  },
+  {
+    "drug_a": "atorvastatin",
+    "drug_b": "aspirin",
+    "severity": "none",
+    "description": "No clinically significant interaction between atorvastatin and aspirin.",
+    "recommendation": "Co-administration is generally safe."
+  },
+  {
+    "drug_a": "warfarin",
+    "drug_b": "atorvastatin",
+    "severity": "moderate",
+    "description": "Atorvastatin may modestly increase warfarin anticoagulant effect by inhibiting CYP2C9.",
+    "recommendation": "Monitor INR more frequently when starting or adjusting atorvastatin in patients on warfarin."
+  },
+  {
+    "drug_a": "ibuprofen",
+    "drug_b": "aspirin",
+    "severity": "moderate",
+    "description": "Ibuprofen may interfere with the antiplatelet effect of low-dose aspirin.",
+    "recommendation": "Avoid regular ibuprofen use in patients on aspirin for cardiovascular prevention. Use paracetamol as an alternative analgesic."
+  },
+  {
+    "drug_a": "metformin",
+    "drug_b": "ibuprofen",
+    "severity": "moderate",
+    "description": "NSAIDs like ibuprofen can impair renal function and increase the risk of lactic acidosis in patients taking metformin.",
+    "recommendation": "Avoid prolonged NSAID use with metformin. Monitor renal function if short-term use is unavoidable."
+  }
+]

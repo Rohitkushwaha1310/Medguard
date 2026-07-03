@@ -1,0 +1,95 @@
+# docker-compose.yml
+# ─────────────────────────────────────────────────────────────────────────────
+# MedGuard — local development / demo stack
+#
+# Services
+#   mcp-server  — drug-interaction MCP server (HTTP/SSE mode, port 8081)
+#   medguard    — orchestrator agent runner (interactive CLI, port 8080)
+#
+# Usage
+#   cp .env.example .env          # add GOOGLE_API_KEY
+#   docker compose up --build     # first run (builds the image)
+#   docker compose up             # subsequent runs
+#   docker compose down -v        # stop and remove containers + volumes
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── MCP Drug-Interaction Server ─────────────────────────────────────────────
+  # Runs FastMCP in HTTP/SSE mode so the orchestrator can reach it over the
+  # internal Docker network as well as from the host for debugging.
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: medguard:latest
+    command: >
+      python mcp_server/server.py --http --port 8081
+    ports:
+      - "8081:8081"       # expose to host for curl / browser debugging
+    volumes:
+      - medguard-data:/app/data
+    env_file:
+      - .env
+    environment:
+      - MCP_HTTP_PORT=8081
+      - MCP_HTTP_HOST=0.0.0.0
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+
+    # ── Health-check (liveness) ──────────────────────────────────────────────
+    # Polls GET /health every 30 s; marks container unhealthy after 3 failures.
+    # medguard service will only start once this check passes (depends_on condition).
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - |
+          import urllib.request, sys
+          try:
+              r = urllib.request.urlopen('http://localhost:8081/health', timeout=8)
+              sys.exit(0 if r.status == 200 else 1)
+          except Exception:
+              sys.exit(1)
+      interval: 30s
+      timeout: 10s
+      start_period: 25s
+      retries: 3
+
+  # ── MedGuard Orchestrator ───────────────────────────────────────────────────
+  # Interactive CLI by default; pass --query "..." for single-shot mode.
+  medguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: medguard:latest
+    command: python main.py
+    ports:
+      - "8080:8080"       # reserved for future HTTP API mode
+    depends_on:
+      mcp-server:
+        condition: service_healthy  # wait until /health returns 200
+    volumes:
+      - medguard-data:/app/data
+    env_file:
+      - .env
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - MCP_SERVER_SCRIPT=mcp_server/drug_interaction_server.py
+    stdin_open: true   # keep stdin open for interactive CLI
+    tty: true
+    restart: unless-stopped
+
+# ── Named volumes ────────────────────────────────────────────────────────────
+# Persists SQLite databases and JSONL audit logs across container restarts.
+volumes:
+  medguard-data:
+    driver: local
+
+# ── Internal network ─────────────────────────────────────────────────────────
+networks:
+  default:
+    name: medguard-net

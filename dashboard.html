@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedGuard — Clinical Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:#1a56db;--blue-lt:#e8f0fe;--green:#0d9b5e;--green-lt:#d4f5e9;
+      --red:#c0392b;--red-lt:#fdecea;--amber:#d97706;--amber-lt:#fef3c7;
+      --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+      --gray-400:#94a3b8;--gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+      --white:#ffffff;--radius:10px;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 10px 30px rgba(0,0,0,.10);
+    }
+    html{font-size:15px;}
+    body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-800);min-height:100vh;}
+    header{background:var(--white);border-bottom:1px solid var(--gray-200);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem;color:var(--blue);letter-spacing:-.3px;}
+    .logo-sub{font-weight:400;font-size:.75rem;color:var(--gray-400);margin-left:.4rem;letter-spacing:.5px;text-transform:uppercase;}
+    .header-right{display:flex;align-items:center;gap:1rem;font-size:.8rem;color:var(--gray-600);}
+    #clock{font-family:'JetBrains Mono',monospace;font-size:.78rem;background:var(--gray-100);padding:.25rem .65rem;border-radius:6px;color:var(--gray-800);}
+    #overdue-banner{display:none;background:var(--red);color:var(--white);padding:.75rem 2rem;font-size:.9rem;font-weight:500;text-align:center;letter-spacing:.2px;animation:pulse-bg 2s ease-in-out infinite alternate;}
+    @keyframes pulse-bg{from{background:#c0392b;}to{background:#e74c3c;}}
+    #loader-screen{max-width:580px;margin:5rem auto;background:var(--white);border-radius:16px;box-shadow:var(--shadow-lg);padding:2.5rem 2.5rem 2rem;text-align:center;}
+    #loader-screen h2{font-size:1.25rem;font-weight:700;color:var(--gray-900);margin-bottom:.4rem;}
+    #loader-screen p{color:var(--gray-600);font-size:.88rem;margin-bottom:2rem;line-height:1.6;}
+    code{background:#f1f5f9;padding:.1rem .4rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.85em;}
+    .file-inputs{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem;}
+    .file-row{display:flex;align-items:center;gap:.8rem;text-align:left;background:var(--gray-50);border:1.5px dashed var(--gray-200);border-radius:var(--radius);padding:.8rem 1rem;transition:border-color .2s,background .2s;}
+    .file-row.loaded{border-color:var(--green);background:var(--green-lt);}
+    .file-row label{font-size:.82rem;font-weight:600;color:var(--gray-800);cursor:pointer;flex:1;}
+    .file-row label span{display:block;font-weight:400;font-size:.75rem;color:var(--gray-400);margin-top:1px;font-family:'JetBrains Mono',monospace;}
+    .file-row input[type="file"]{display:none;}
+    .file-btn{background:var(--white);border:1.5px solid var(--gray-200);color:var(--blue);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;padding:.35rem .8rem;border-radius:6px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+    .file-btn:hover{background:var(--blue-lt);border-color:var(--blue);}
+    .file-status{font-size:.78rem;width:18px;text-align:center;flex-shrink:0;}
+    .hint{font-size:.78rem;color:var(--gray-400);margin-top:.5rem;}
+    #dashboard{display:none;}
+    .main-wrap{max-width:1200px;margin:0 auto;padding:1.75rem 1.5rem 3rem;}
+    .patient-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1.25rem;margin-bottom:1.25rem;border-left:4px solid var(--blue);}
+    .patient-avatar{width:52px;height:52px;border-radius:50%;background:var(--blue-lt);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:var(--blue);flex-shrink:0;}
+    .patient-info h1{font-size:1.15rem;font-weight:700;color:var(--gray-900);}
+    .patient-info p{font-size:.82rem;color:var(--gray-600);margin-top:.15rem;}
+    .patient-tags{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap;}
+    .tag{font-size:.7rem;font-weight:600;padding:.25rem .6rem;border-radius:20px;letter-spacing:.3px;text-transform:uppercase;}
+    .tag-blue{background:var(--blue-lt);color:var(--blue);}
+    .tag-green{background:var(--green-lt);color:var(--green);}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;}
+    @media(max-width:768px){.grid-2{grid-template-columns:1fr;}}
+    .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+    .card-header{padding:.9rem 1.25rem;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:.6rem;}
+    .card-header h2{font-size:.9rem;font-weight:700;color:var(--gray-900);letter-spacing:-.1px;}
+    .card-header .badge{margin-left:auto;font-size:.7rem;font-weight:600;padding:.2rem .55rem;border-radius:12px;}
+    .badge-red{background:var(--red-lt);color:var(--red);}
+    .badge-green{background:var(--green-lt);color:var(--green);}
+    .badge-gray{background:var(--gray-100);color:var(--gray-600);}
+    .card-body{padding:1rem 1.25rem;}
+    .schedule-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+    .schedule-table th{text-align:left;padding:.5rem .75rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-400);border-bottom:1px solid var(--gray-200);}
+    .schedule-table td{padding:.7rem .75rem;border-bottom:1px solid var(--gray-100);vertical-align:middle;}
+    .schedule-table tr:last-child td{border-bottom:none;}
+    .schedule-table tr{transition:background .1s;}
+    .schedule-table tr:hover td{background:var(--gray-50);}
+    .med-name{font-weight:600;color:var(--gray-900);}
+    .med-dose{font-size:.72rem;color:var(--gray-400);font-family:'JetBrains Mono',monospace;}
+    .sched-time{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--gray-600);white-space:nowrap;}
+    .status-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.73rem;font-weight:600;padding:.25rem .65rem;border-radius:20px;white-space:nowrap;}
+    .pill-taken{background:var(--green-lt);color:var(--green);}
+    .pill-missed{background:var(--red-lt);color:var(--red);}
+    .pill-overdue{background:#fff3cd;color:#856404;border:1px solid #ffc107;}
+    .pill-pending{background:var(--gray-100);color:var(--gray-600);}
+    .dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
+    .dot-green{background:var(--green);}
+    .dot-red{background:var(--red);}
+    .dot-amber{background:var(--amber);}
+    .dot-gray{background:var(--gray-400);}
+    .adherence-wrap{padding:.5rem 1.25rem 1.25rem;}
+    .med-adherence-row{margin-bottom:1.1rem;}
+    .adherence-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;}
+    .adherence-label span:first-child{font-size:.82rem;font-weight:600;color:var(--gray-800);}
+    .adherence-pct{font-size:.75rem;font-weight:700;}
+    .day-dots{display:flex;gap:5px;}
+    .day-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+    .day-label{font-size:.6rem;color:var(--gray-400);font-weight:500;text-transform:uppercase;}
+    .day-block{width:100%;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;transition:transform .1s;}
+    .day-block:hover{transform:scaleY(1.08);}
+    .day-taken{background:var(--green);color:var(--white);}
+    .day-missed{background:var(--red);color:var(--white);}
+    .day-pending{background:var(--gray-200);color:var(--gray-400);}
+    .day-na{background:var(--gray-100);color:var(--gray-300);}
+    .audit-list{list-style:none;}
+    .audit-item{display:flex;gap:.85rem;padding:.7rem 0;border-bottom:1px solid var(--gray-100);font-size:.8rem;}
+    .audit-item:last-child{border-bottom:none;}
+    .audit-time{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gray-400);white-space:nowrap;flex-shrink:0;min-width:105px;padding-top:1px;}
+    .audit-body{flex:1;}
+    .audit-event{font-weight:600;color:var(--gray-800);margin-bottom:.15rem;}
+    .audit-detail{color:var(--gray-600);font-size:.75rem;line-height:1.45;}
+    .audit-actor{font-family:'JetBrains Mono',monospace;font-size:.68rem;background:var(--gray-100);padding:.1rem .35rem;border-radius:4px;color:var(--gray-600);}
+    .audit-action-read{color:var(--blue);}
+    .audit-action-write{color:var(--green);}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem;}
+    @media(max-width:600px){.stats-row{grid-template-columns:1fr 1fr;}}
+    .stat-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1rem 1.25rem;display:flex;flex-direction:column;gap:.25rem;}
+    .stat-label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gray-400);}
+    .stat-value{font-size:1.7rem;font-weight:700;color:var(--gray-900);line-height:1;}
+    .stat-sub{font-size:.75rem;color:var(--gray-600);}
+    .stat-green .stat-value{color:var(--green);}
+    .stat-red .stat-value{color:var(--red);}
+    .stat-amber .stat-value{color:var(--amber);}
+    .stat-blue .stat-value{color:var(--blue);}
+    .card-full{margin-bottom:1.25rem;}
+    .card-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .icon-blue{background:var(--blue-lt);}
+    .icon-green{background:var(--green-lt);}
+    .icon-amber{background:var(--amber-lt);}
+    footer{text-align:center;font-size:.72rem;color:var(--gray-400);padding:1rem;border-top:1px solid var(--gray-200);background:var(--white);}
+    #reload-btn{background:none;border:1.5px solid var(--gray-200);border-radius:7px;padding:.3rem .75rem;font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;color:var(--gray-600);cursor:pointer;transition:all .15s;}
+    #reload-btn:hover{background:var(--gray-100);border-color:var(--gray-400);}
+    #toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--gray-900);color:var(--white);padding:.6rem 1.1rem;border-radius:8px;font-size:.8rem;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none;z-index:999;}
+    #toast.show{opacity:1;transform:translateY(0);}
+    ::-webkit-scrollbar{width:6px;height:6px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:3px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#1a56db"/><path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+    MedGuard
+    <span class="logo-sub">Clinical Dashboard</span>
+  </div>
+  <div class="header-right">
+    <span id="clock">--:--:--</span>
+    <button id="reload-btn" onclick="reloadData()" style="display:none">&#8635; Reload</button>
+  </div>
+</header>
+
+<div id="overdue-banner">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:middle;margin-right:.4rem;margin-top:-2px"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+  <span id="overdue-text">Overdue doses detected</span>
+</div>
+
+<div id="loader-screen">
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin:0 auto 1rem;display:block"><rect width="48" height="48" rx="12" fill="#e8f0fe"/><path d="M24 10v28M10 24h28" stroke="#1a56db" stroke-width="4" stroke-linecap="round"/></svg>
+  <h2>MedGuard Dashboard</h2>
+  <p>Load the two data files from your <code>data/</code> folder to view the dashboard.<br/>No server required — all processing happens in your browser.</p>
+  <div class="file-inputs">
+    <div class="file-row" id="row-patients">
+      <span class="file-status" id="status-patients">&#128196;</span>
+      <label for="file-patients">demo_patients.json<span>data/demo_patients.json — patient &amp; medication info</span></label>
+      <button class="file-btn" onclick="document.getElementById('file-patients').click()">Browse</button>
+      <input type="file" id="file-patients" accept=".json" onchange="loadPatients(this)" />
+    </div>
+    <div class="file-row" id="row-audit">
+      <span class="file-status" id="status-audit">&#128196;</span>
+      <label for="file-audit">audit.jsonl<span>data/audit.jsonl — dose events &amp; audit trail</span></label>
+      <button class="file-btn" onclick="document.getElementById('file-audit').click()">Browse</button>
+      <input type="file" id="file-audit" accept=".jsonl,.json" onchange="loadAudit(this)" />
+    </div>
+  </div>
+  <p class="hint">Tip: both files are in your <strong>Medguard/data/</strong> folder</p>
+</div>
+
+<div id="dashboard">
+  <div class="main-wrap">
+    <div class="patient-card" id="patient-card"></div>
+    <div class="stats-row" id="stats-row"></div>
+    <div class="grid-2">
+      <div class="card" id="schedule-card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <h2>Today's Medication Schedule</h2>
+          <span class="badge badge-gray" id="schedule-date">—</span>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="schedule-table">
+            <thead><tr><th>Medication</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="schedule-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-green">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d9b5e" stroke-width="2.5" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h2>7-Day Adherence per Medication</h2>
+        </div>
+        <div class="adherence-wrap" id="adherence-wrap"></div>
+      </div>
+    </div>
+    <div class="card card-full">
+      <div class="card-header">
+        <div class="card-icon icon-amber">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h2>Audit Log — Last 5 Entries</h2>
+        <span class="badge badge-gray" id="audit-total">0 total</span>
+      </div>
+      <div class="card-body"><ul class="audit-list" id="audit-list"></ul></div>
+    </div>
+  </div>
+</div>
+
+<footer>MedGuard &mdash; DEMO DATA ONLY &mdash; Not a medical device &mdash; All patient data is entirely fictional</footer>
+<div id="toast"></div>
+
+<script>
+let patientsData=null,auditLines=[],patientsReady=false,auditReady=false;
+function tickClock(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('en-IN',{hour12:false});}
+setInterval(tickClock,1000);tickClock();
+
+function loadPatients(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{try{patientsData=JSON.parse(e.target.result);patientsReady=true;markRow('patients','\u2705');showToast('demo_patients.json loaded');tryRender();}catch{showToast('\u274C Could not parse demo_patients.json');}};
+  r.readAsText(f);
+}
+function loadAudit(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{try{
+    auditLines=e.target.result.split('\n').map(l=>l.trim()).filter(l=>l.length>0).map(l=>JSON.parse(l));
+    auditReady=true;markRow('audit','\u2705');showToast('audit.jsonl loaded \u2014 '+auditLines.length+' records');tryRender();
+  }catch{showToast('\u274C Could not parse audit.jsonl');}};
+  r.readAsText(f);
+}
+function markRow(id,icon){document.getElementById('status-'+id).textContent=icon;document.getElementById('row-'+id).classList.add('loaded');}
+function tryRender(){if(patientsReady&&auditReady){document.getElementById('loader-screen').style.display='none';document.getElementById('dashboard').style.display='block';document.getElementById('reload-btn').style.display='inline-block';renderDashboard();}}
+function reloadData(){if(patientsReady&&auditReady)renderDashboard();}
+
+function renderDashboard(){
+  const patient=patientsData.patients[0];
+  renderPatientCard(patient);
+  const {schedule,overdueMeds}=renderSchedule(patient);
+  renderStats(patient,schedule);
+  renderAdherence(patient,auditLines);
+  renderAuditLog(auditLines);
+  renderOverdueBanner(overdueMeds);
+}
+
+function renderPatientCard(p){
+  const conditions=(p.conditions||[]).map(c=>`<span class="tag tag-blue">${c.name.replace(' (Fictional)','')}</span>`).join('');
+  const careTag=p.caregiver?`<span class="tag tag-green">Caregiver: ${p.caregiver.display_name}</span>`:'';
+  document.getElementById('patient-card').innerHTML=`
+    <div class="patient-avatar">${p.display_name.charAt(0)}</div>
+    <div class="patient-info">
+      <h1>${p.display_name} <span style="font-weight:400;font-size:.85rem;color:var(--gray-400)">(${p.patient_id})</span></h1>
+      <p>Age ${p.age} &nbsp;&middot;&nbsp; ${p.timezone} &nbsp;&middot;&nbsp; ${p.preferred_language.toUpperCase()}</p>
+    </div>
+    <div class="patient-tags">${conditions}${careTag}</div>`;
+}
+
+function renderSchedule(patient){
+  const now=new Date();
+  const todayStr=now.toISOString().slice(0,10);
+  const takenMeds=new Set();
+  auditLines.forEach(e=>{
+    if(e.details&&e.details.toLowerCase().includes('confirm')&&e.timestamp_utc&&e.timestamp_utc.startsWith(todayStr)){
+      const m=e.details.match(/confirm[^:]*:\s*(\w+)/i);if(m)takenMeds.add(m[1].toLowerCase());
+    }
+  });
+  const rows=[];const overdueMeds=[];
+  patient.medications.forEach(med=>{
+    if(!med.active)return;
+    (med.schedule.times_of_day||[]).forEach(timeStr=>{
+      const [hh,mm]=timeStr.split(':').map(Number);
+      const scheduled=new Date(now);scheduled.setHours(hh,mm,0,0);
+      const diffMin=(now-scheduled)/60000;
+      const isTaken=takenMeds.has(med.generic_name.toLowerCase());
+      let status;
+      if(isTaken)status='taken';
+      else if(diffMin>0&&diffMin<=30)status='overdue';
+      else if(diffMin>30)status='missed';
+      else status='pending';
+      if(status==='overdue'||status==='missed')overdueMeds.push(med.generic_name);
+      rows.push({med,timeStr,scheduled,diffMin,status});
+    });
+  });
+  rows.sort((a,b)=>a.scheduled-b.scheduled);
+  const pillMap={taken:'pill-taken',missed:'pill-missed',overdue:'pill-overdue',pending:'pill-pending'};
+  const dotMap={taken:'dot-green',missed:'dot-red',overdue:'dot-amber',pending:'dot-gray'};
+  const labelMap={taken:'\u2713 Taken',missed:'\u2717 Missed',overdue:'\u26A0 Overdue',pending:'\u00B7 Pending'};
+  document.getElementById('schedule-tbody').innerHTML=rows.map(r=>{
+    const food=r.med.schedule.with_food?'<span style="font-size:.68rem;color:var(--gray-400);margin-left:4px">\uD83C\uDF7D with food</span>':'';
+    return`<tr>
+      <td><div class="med-name">${cap(r.med.generic_name)}</div><div class="med-dose">${r.med.dosage_mg} mg &middot; ${r.med.route}${food}</div></td>
+      <td class="sched-time">${r.timeStr}</td>
+      <td><span class="status-pill ${pillMap[r.status]}"><span class="dot ${dotMap[r.status]}"></span>${labelMap[r.status]}</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('schedule-date').textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  return{schedule:rows,overdueMeds};
+}
+
+function renderStats(patient,schedule){
+  const total=schedule.length,taken=schedule.filter(r=>r.status==='taken').length,
+        missed=schedule.filter(r=>r.status==='missed').length,overdue=schedule.filter(r=>r.status==='overdue').length,
+        pending=schedule.filter(r=>r.status==='pending').length,
+        pct=total>0?Math.round(taken/total*100):0;
+  document.getElementById('stats-row').innerHTML=`
+    <div class="stat-card stat-blue"><div class="stat-label">Total Doses Today</div><div class="stat-value">${total}</div><div class="stat-sub">${patient.medications.filter(m=>m.active).length} active medications</div></div>
+    <div class="stat-card ${taken===total&&total>0?'stat-green':''}"><div class="stat-label">Taken</div><div class="stat-value">${taken}</div><div class="stat-sub">${pct}% adherence today</div></div>
+    <div class="stat-card ${missed>0||overdue>0?'stat-red':''}"><div class="stat-label">Missed / Overdue</div><div class="stat-value">${missed+overdue}</div><div class="stat-sub">${overdue} within grace period</div></div>
+    <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value">${pending}</div><div class="stat-sub">scheduled later today</div></div>`;
+}
+
+function renderAdherence(patient,audit){
+  const now=new Date();
+  const dayLabels=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const days=[];
+  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push({date:d.toISOString().slice(0,10),label:i===0?'Today':dayLabels[d.getDay()],isToday:i===0});}
+  const medStatus={};
+  patient.medications.filter(m=>m.active).forEach(med=>{medStatus[med.generic_name]={};});
+  audit.forEach(e=>{
+    if(!e.timestamp_utc)return;
+    const ds=e.timestamp_utc.slice(0,10);
+    if(!days.find(d=>d.date===ds))return;
+    if(e.details){
+      const lc=e.details.toLowerCase();
+      patient.medications.forEach(med=>{
+        const mn=med.generic_name.toLowerCase();
+        if(lc.includes(mn)){
+          if(lc.includes('miss')||lc.includes('block'))medStatus[med.generic_name][ds]=medStatus[med.generic_name][ds]||'missed';
+          else if(lc.includes('confirm')||lc.includes('taken'))medStatus[med.generic_name][ds]='taken';
+          else if(!medStatus[med.generic_name][ds])medStatus[med.generic_name][ds]='seen';
+        }
+      });
+    }
+    if(e.details&&e.details.includes('get_today_schedule'))patient.medications.filter(m=>m.active).forEach(med=>{if(!medStatus[med.generic_name][ds])medStatus[med.generic_name][ds]='seen';});
+    if(e.details){const m=e.details.match(/taken=(\d+)/);if(m&&parseInt(m[1])>0){patient.medications.filter(m=>m.active).forEach(med=>{if(!medStatus[med.generic_name][ds]||medStatus[med.generic_name][ds]==='seen')medStatus[med.generic_name][ds]='taken';});}}
+  });
+  document.getElementById('adherence-wrap').innerHTML=patient.medications.filter(m=>m.active).map(med=>{
+    const statuses=days.map(d=>{const s=medStatus[med.generic_name][d.date];return d.isToday?'today':s||'na';});
+    const takenCount=statuses.filter(s=>s==='taken').length,total2=statuses.filter(s=>s!=='na').length||1;
+    const pct=Math.round(takenCount/total2*100);
+    const pctColor=pct>=80?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+    const cells=days.map((d,i)=>{
+      const s=statuses[i];let cls,lbl;
+      if(d.isToday){cls='day-pending';lbl='\u2192';}
+      else if(s==='taken'){cls='day-taken';lbl='\u2713';}
+      else if(s==='missed'){cls='day-missed';lbl='\u2717';}
+      else if(s==='seen'){cls='day-pending';lbl='\u00B7';}
+      else{cls='day-na';lbl='\u2014';}
+      return`<div class="day-cell"><div class="day-block ${cls}" title="${d.date}: ${s||'no data'}">${lbl}</div><div class="day-label">${d.label.slice(0,3)}</div></div>`;
+    }).join('');
+    return`<div class="med-adherence-row">
+      <div class="adherence-label"><span>${cap(med.generic_name)} <span style="font-size:.7rem;color:var(--gray-400);font-weight:400">${med.dosage_mg}mg</span></span><span class="adherence-pct" style="color:${pctColor}">${pct}%</span></div>
+      <div class="day-dots">${cells}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAuditLog(audit){
+  const last5=[...audit].slice(-5).reverse();
+  document.getElementById('audit-total').textContent=audit.length+' total';
+  document.getElementById('audit-list').innerHTML=last5.map(e=>{
+    const ts=e.timestamp_utc?fmtTs(e.timestamp_utc):'—';
+    const ac=e.action==='read'?'audit-action-read':e.action==='write'?'audit-action-write':'';
+    return`<li class="audit-item">
+      <span class="audit-time">${ts}</span>
+      <div class="audit-body">
+        <div class="audit-event"><span class="${ac}" style="font-weight:700;text-transform:uppercase;font-size:.7rem;letter-spacing:.5px">${e.action||'—'}</span> <span style="font-family:'JetBrains Mono',monospace;font-size:.78rem">${e.resource||e.event||'—'}</span> <span class="audit-actor">${e.actor_id||e.actor_type||'?'}</span></div>
+        <div class="audit-detail">${e.details||e.event||''}</div>
+      </div>
+    </li>`;
+  }).join('');
+}
+
+function renderOverdueBanner(overdueMeds){
+  const b=document.getElementById('overdue-banner');
+  if(overdueMeds.length>0){
+    document.getElementById('overdue-text').textContent='\u26A0 Overdue dose(s) detected: '+[...new Set(overdueMeds)].map(cap).join(', ')+' \u2014 please take or confirm immediately';
+    b.style.display='block';
+  }else{b.style.display='none';}
+}
+
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function fmtTs(ts){try{const d=new Date(ts);return d.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});}catch{return ts;}}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+</script>
+</body>
+</html>
