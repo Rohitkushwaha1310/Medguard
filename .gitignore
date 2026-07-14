@@ -1,24 +1,36 @@
-# .gitignore for MedGuard
-
-# Environment & secrets
-.env
-*.env.local
-
-# SQLite databases (runtime-generated)
-data/*.db
-data/audit.jsonl
-
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
-.venv/
-venv/
+.Python
 *.egg-info/
 dist/
 build/
+.venv/
+venv/
+env/
 
-# IDEs
+# Environment & Secrets (CRITICAL - never commit these)
+
+.env
+*.key
+*.pem
+secrets/
+
+# MedGuard runtime data
+data/audit.jsonl
+data/medguard.db
+data/medications.db
+data/demo_medications.db
+data/interactions_cache.db
+data/*.db
+
+# ADK
+.adk/
+adk_session/
+
+# IDE
+.antigravity/
 .vscode/
 .idea/
 *.swp
@@ -26,3 +38,16 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Docker
+.docker/
+
+# Logs
+*.log
+logs/
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/

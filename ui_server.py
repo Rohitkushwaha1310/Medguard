@@ -60,6 +60,10 @@ except ImportError:
                 k, _, v = _line.partition("=")
                 os.environ.setdefault(k.strip(), v.strip())
 
+# ── AQ-token note ─────────────────────────────────────────────────────────────
+# AQ. prefix keys work natively as x-goog-api-key — no special handling needed.
+_raw_key = os.environ.get("GOOGLE_API_KEY", "")
+
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -82,7 +86,7 @@ _adk_error: Optional[str] = None
 async def lifespan(app: FastAPI):
     global _runner, _session_service, _adk_ready, _adk_error
 
-    api_key = os.getenv("GOOGLE_API_KEY", "")
+    api_key = os.getenv("GOOGLE_API_KEY", "") or _raw_key
     if not api_key or api_key == "your_google_api_key_here":
         _adk_error = (
             "GOOGLE_API_KEY is not set. "

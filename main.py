@@ -56,6 +56,12 @@ except ImportError:
                 k, _, v = line.partition("=")
                 os.environ.setdefault(k.strip(), v.strip())
 
+# ── AQ-token note ─────────────────────────────────────────────────────────────
+# Google AI Studio now issues API keys with an "AQ." prefix (same as legacy
+# "AIza" keys — sent as x-goog-api-key header by the google-genai SDK).
+# No special handling needed; GOOGLE_API_KEY is read automatically by the SDK.
+_raw_key = os.environ.get("GOOGLE_API_KEY", "")
+
 
 # ── Logging setup ─────────────────────────────────────────────────────────────
 
@@ -671,7 +677,9 @@ async def _async_main() -> int:
         return 0
 
     # ── All other modes need GOOGLE_API_KEY ───────────────────────────────────
-    api_key = os.getenv("GOOGLE_API_KEY", "")
+    # Note: _raw_key is set at startup; if it was an AQ token, GOOGLE_API_KEY
+    # has already been removed from env by the AQ-token bridge (see top of file).
+    api_key = os.getenv("GOOGLE_API_KEY", "") or _raw_key
     if not api_key or api_key == "your_google_api_key_here":
         print(
             "\n❌  GOOGLE_API_KEY is not set.\n"
